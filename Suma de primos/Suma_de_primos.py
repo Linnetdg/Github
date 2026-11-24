@@ -15,6 +15,3 @@ while numero <= maximo:
     numero += 2
 
 print("La suma de los números primos hasta el", maximo, "es:", suma_total)
-
- git config --global user.email "you@example.com"
-  git config --global user.name "Your Name"
