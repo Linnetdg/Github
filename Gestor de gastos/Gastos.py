@@ -48,7 +48,21 @@ while accion != "5":
 
     ##------GASTO TOTAL--------
     elif accion == "4":
-        print("Hola")
+        if len(historial_gastos) == 0:
+            print("\nSin historial de gastos...\n")
+        else:
+            totales = {}
+            for gasto in historial_gastos:
+                categoria = gasto["Categoría"]
+                if categoria in totales:
+                    totales[categoria] += gasto["Monto"]
+                else:
+                    totales[categoria] = gasto["Monto"]
+
+            print("\n-----Resumen por categoría-----")
+            for categoria, total in totales.items():
+                print(f"{categoria}: ${total}")
+            print(f"\nTotal gastado: ${-monto_total}\n")
 
     elif accion == "5":
         print("Saliendo del gestor de gastos...")
